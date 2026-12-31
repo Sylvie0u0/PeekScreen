@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>查岗 · 演示</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="phone">
+  <header class="top">
+    <b>他</b>
+    <label class="switch"><input type="checkbox" id="enabled"><span id="label">让他查岗</span></label>
+  </header>
+  <main id="chat"></main>
+  <div class="ex" id="examples">
+    <button type="button">我在学习</button>
+    <button type="button">你查岗吧</button>
+    <button type="button">今天好累</button>
+  </div>
+  <form class="composer" id="composer" autocomplete="off">
+    <input id="text" placeholder="发消息" maxlength="1000">
+    <button type="submit" aria-label="发送">↑</button>
+  </form>
+  <button type="button" class="reset" id="reset">清空重来</button>
+</div>
+<div class="viewer" id="viewer" hidden><img alt=""></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

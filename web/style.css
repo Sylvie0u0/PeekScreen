@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #f2f2f6; font: 16px/1.45 -apple-system, "PingFang SC", "Helvetica Neue", sans-serif; color: #1c1c1e; }
+button, input { font: inherit; }
+.phone { max-width: 480px; height: 100%; height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; background: #fff; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 10px) 14px 8px; border-bottom: 1px solid #e5e5ea; background: rgba(249,249,251,.96); }
+.top b { font-size: 17px; }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: #6e6e73; cursor: pointer; }
+.switch input { appearance: none; -webkit-appearance: none; width: 42px; height: 26px; border-radius: 13px; background: #e5e5ea; position: relative; margin: 0; cursor: pointer; transition: background .2s; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .2s; }
+.switch input:checked { background: #34c759; }
+.switch input:checked::after { left: 18px; }
+
+#chat { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.msg { max-width: 76%; padding: 7px 12px; border-radius: 18px; white-space: pre-wrap; word-break: break-word; }
+.msg.user { align-self: flex-end; background: #0a84ff; color: #fff; }
+.msg.assistant { align-self: flex-start; background: #e9e9eb; }
+/* 查岗那条：不是气泡，是一行小字 + 小图，她一眼就知道他看了 */
+.peek { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 6px 0; font-size: 12px; color: #6e6e73; }
+.peek img { width: 140px; border-radius: 10px; border: 1px solid #e5e5ea; cursor: zoom-in; }
+.note { align-self: center; font-size: 12px; color: #8e8e93; text-align: center; max-width: 86%; margin: 4px 0; }
+.empty { align-self: center; color: #8e8e93; font-size: 13px; margin-top: 30px; }
+
+.ex { display: flex; gap: 6px; padding: 6px 10px 0; flex-wrap: wrap; }
+.ex button { border: 1px solid #d1d1d6; background: #fafafa; border-radius: 999px; padding: 3px 11px; font-size: 13px; cursor: pointer; }
+.composer { display: flex; gap: 8px; padding: 8px 10px; }
+.composer input { flex: 1; min-width: 0; border: 1px solid #d1d1d6; border-radius: 18px; padding: 7px 14px; font-size: 16px; outline: none; }
+.composer button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #0a84ff; color: #fff; font-size: 18px; cursor: pointer; }
+.reset { margin: 0 10px calc(env(safe-area-inset-bottom) + 10px); align-self: flex-start; border: 0; background: none; color: #8e8e93; font-size: 12px; cursor: pointer; }
+
+.viewer { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; }
+.viewer[hidden] { display: none; }
+.viewer img { max-width: 96vw; max-height: 92vh; border-radius: 6px; }
